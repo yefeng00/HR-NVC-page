@@ -6,6 +6,8 @@ dist/
 
 # dependencies
 node_modules/
+.tools/
+.paper/
 
 # logs
 npm-debug.log*

@@ -24,7 +24,7 @@ html {
 }
 
 :root {
-  --maximum-text-width: 50rem;
+  --maximum-text-width: 80rem;
   --minimum-inline-margin: 1.5rem;
   --actual-inline-margin: max(
     var(--minimum-inline-margin),
@@ -160,7 +160,9 @@ main .katex-display {
 
 @layer base {
   * {
-    @apply border-border outline-outline/50 wrap-break-word;
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--outline) 50%, transparent);
+    overflow-wrap: break-word;
   }
   button {
     @apply cursor-pointer;

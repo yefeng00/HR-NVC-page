@@ -1,5 +1,5 @@
 {
-  "name": "project-page-template-astro",
+  "name": "hr-nvc-project-page",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -11,7 +11,7 @@
     "check": "astro check",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "format": "prettier .",
+    "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "all:fix": "astro check && eslint --fix . && prettier --write ."
   },

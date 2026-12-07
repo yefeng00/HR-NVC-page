@@ -1,218 +1,172 @@
 ---
-# This title is used for the browser tab and the link-preview card (see the
-# "description" and "thumbnail" keys below). The title displayed at the top of
-# the page is set separately, on the <Header> component in the body.
-title: Academic Project Page Template
-
-# The color theme of the page. Defaults to "device" (the preference set in the user's brower or operating system). Setting this to "light" or "dark" will override the user's preference. This is useful if your figures only look good in one theme.
-theme: device
-
-# This is the icon that appears in the user's browser tab. To customize, change the favicon.svg file in /public/, or add your own file to /public/ and change the filename here.
+title: HR-NVC | High Resolution Neural Video Coding
+theme: light
 favicon: favicon.svg
-
-# These keys are optional. If a link to your project page is in a Google search result, text message, or social media post, it will often appear as a "link preview card" based on its title, description, favicon, and thumbnail. After you publish your page, you can double check that these previews look right using [this tool](https://linkpreview.xyz/)
-description: Simple project page template for your research paper, built with Astro and Tailwind
-thumbnail: screenshot-light.png
+description: HR-NVC is a high-resolution neural B-frame codec with bi-directional confidence-guided reference information modeling. CVPR 2026 Highlight.
+thumbnail: social-preview.png
 ---
 
 import Header from "./components/Header.astro";
-import Video from "./components/Video.astro";
 import HighlightedSection from "./components/HighlightedSection.astro";
-import SmallCaps from "./components/SmallCaps.astro";
 import Figure from "./components/Figure.astro";
 import Picture from "./components/Picture.astro";
-import ModelViewer from "./components/ModelViewer.astro"
-import TwoColumns from "./components/TwoColumns.astro";
-import YouTubeVideo from "./components/YouTubeVideo.astro";
-import Carousel from "./components/Carousel.astro";
-import CarouselSlide from "./components/CarouselSlide.astro";
 import Wide from "./components/Wide.astro";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/starwind/tabs";
-import { Comparison } from "./components/Comparison.tsx";
 
-import outside from "./assets/outside.mp4";
-import dogsDiffc from "./assets/dogs-diffc.png"
-import dogsTrue from "./assets/dogs-true.png"
-import dogsMsillm from "@/assets/dogs-msillm.jpg"
+import teaser from "./assets/teaser.png";
+import framework from "./assets/framework.png";
+import pipeline from "./assets/pipeline.png";
+import rdCurves from "./assets/rd-curves-hrnvcpp.png";
+import temporalConsistency from "./assets/temporal-consistency.png";
+import visualComparison from "./assets/visual-comparison.png";
+import motionAnchors from "./assets/motion-anchors.png";
+import frameMetrics from "./assets/frame-metrics.png";
 
 <Header
-  title="Academic Project Page Template"
-  conference="Conference Name"
+  title={"High Resolution Neural Video Coding with\nBi-directional Confidence-Guided Reference Information Modeling"}
+  conference="CVPR 2026 · Highlight"
   authors={[
-    {
-      name: "Roman Hauksson",
-      url: "https://roman.technology",
-      institution: "University of Texas at Dallas",
-      notes: ["*", "†"],
-    },
-    { name: "Author Two", institution: "Institution Two", notes: ["*", "†"] },
-    { name: "Author Three", institution: "Institution Three", notes: ["*"] },
-    { name: "Author Four", institution: "Institution Four" },
+    { name: "Feng Ye", institution: "Peking University" },
+    { name: "Kai Zhang", institution: "ByteDance" },
+    { name: "Li Zhang", institution: "ByteDance" },
+    { name: "Chuanmin Jia", institution: "Peking University", notes: ["*"] },
   ]}
-  notes={[
-    { symbol: "*", text: "author note one" },
-    { symbol: "†", text: "author note two" },
-  ]}
+  notes={[{ symbol: "*", text: "Corresponding author" }]}
   links={[
-    { name: "Paper", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:file-pdf-2-line" },
-    { name: "Code", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:github-line" },
-    { name: "arXiv", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "academicons:arxiv" },
-    { name: "Slides", url: "https://github.com/RomanHauksson/academic-project-astro-template", icon: "ri:slideshow-2-line" },
+    { name: "Paper", url: "https://openaccess.thecvf.com/content/CVPR2026/papers/Ye_High_Resolution_Neural_Video_Coding_with_Bi-directional_Confidence-Guided_Reference_Information_CVPR_2026_paper.pdf", icon: "ri:file-pdf-2-line" },
+    { name: "Supplementary", url: "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Ye_High_Resolution_Neural_CVPR_2026_supplemental.pdf", icon: "ri:file-list-2-line" },
+    { name: "Code", url: "https://github.com/yefeng00/HR-NVC", icon: "ri:github-line" },
   ]}
->
-  {/*
-    Optionally place a cover image or video behind the header. Import the
-    asset (from src/assets/, so images are optimized) and pass it through the
-    "background" slot using the Picture or Video component:
+/>
 
-      <Picture slot="background" src={cover} alt="" />
-      <Video slot="background" src={outside} controls={false} />
-  */}
-  <Picture slot="background" src={dogsTrue} alt="" priority />
-</Header>
+<Wide>
+  <Figure>
+    <Picture slot="figure" src={teaser} alt="HR-NVC confidence-guided bi-directional prediction and reference information modeling" priority />
+  </Figure>
+</Wide>
 
 <HighlightedSection>
 
 ## Abstract
 
-This is a template you can use to create a professional-looking, accessible, and performant project page for your research paper. [See the code for the template and instructions on how to use it yourself on GitHub](https://github.com/RomanHauksson/academic-project-astro-template). It's made with the [Astro web framework](https://astro.build/) and styled with [Tailwind](https://tailwindcss.com/). You write the content in [MDX](https://mdxjs.com/), which enables markdown formatting like **bold**, _italics_, and ~strikethrough~, as well as custom components like <SmallCaps>small caps.</SmallCaps>
+Exploiting bi-directional context prediction has long been recognized as a key direction for improving compression efficiency in neural video coding. However, existing neural B-frame codecs still exhibit limited performance gains, particularly in high-resolution videos with large motion, where optical flow estimation becomes unreliable and balanced prediction fusion introduces distortions. To address these challenges, we present the first High-Resolution bi-directional neural video coding method, termed as HR-NVC, which non-uniformly integrates confidence-guided predictive cues from both temporal directions to achieve more reliable and efficient compression. Specifically, we propose Spatio-Temporal Anchored Motion Estimation, which introduces virtual anchor frames and low-resolution priors to significantly improve estimation robustness under large displacements. We further design a Hierarchical Motion Representation that converges multi-scale motion with temporal references, enabling compact and adaptive modeling of motion reliability across resolutions. Finally, a Bi-Contextual Asymmetric Harmonization module performs confidence-guided fusion of bidirectional references, effectively suppressing unreliable contexts and restoring structural consistency near occlusion and scene transition regions. Notably, our model is the first end-to-end-optimized video codec evaluated on 4K-resolution videos, establishing a new benchmark for higher-resolution NVC and achieving state-of-the-art performance among neural B-frame codecs.
 
 </HighlightedSection>
 
-## Visuals
+## Contributions
 
-### Image
-
-Use the `Picture` component to display images. If you have a figure in PDF format, you can pass in its path as the `src` prop and it will be converted into a web-friendly image automatically.
-
-<Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-
-### Video
-
-<Video src={outside} />
-
-### Wide visual
-
-I constrained the maximum width of the text column to make sure it's readable even when the screen is wide. But images and other visuals should "break out" and take up more horizontal space: for this, try wrapping them in the `Wide` component.
+HR-NVC introduces a unified **Reference Information Modeling** framework for high-resolution neural B-frame coding. It combines robust motion estimation, compact multi-scale motion representation, and confidence-guided bi-directional reference fusion to improve compression efficiency under large motion, occlusion, and scene changes.
 
 <Wide>
-  <Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
+  <Figure>
+    <Picture slot="figure" src={framework} alt="Overview of anchored motion estimation, hierarchical motion representation, and asymmetric harmonization in HR-NVC" />
+  </Figure>
 </Wide>
 
-### Figure with caption
+<div class="not-prose rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
+  <div class="text-2xl font-semibold text-amber-900">First end-to-end neural video codec evaluated on 4K videos</div>
+  <p class="mx-auto mb-0 mt-2 max-w-3xl text-base text-amber-800">Comprehensive 4K experiments establish a new benchmark for high-resolution neural video coding.</p>
+</div>
 
-Wrap a visual in a `Figure` component to add a caption.
+## Method
 
-<Figure>
-  <Picture slot="figure" src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Fragment slot="caption">A photo of two dogs running side-by-side in shallow water, lossily compressed using the [DiffC algorithm](https://jeremyiv.github.io/diffc-project-page/).</Fragment>
-</Figure>
+The detailed coding pipeline shows how multi-scale motion, temporal references, and confidence maps are encoded and decoded. Forward and backward flows are processed symmetrically, while asymmetric harmonization adapts reference fusion to the reliability of each prediction.
 
-### Comparison slider
+<Wide>
+  <Figure>
+    <Picture slot="figure" src={pipeline} alt="Detailed coding pipeline and module design of HR-NVC" />
+  </Figure>
+</Wide>
 
-Use the `Comparison` component to compare two visuals with an interactive slider.
+## Results
 
-<Comparison client:idle >
-  <Picture slot="itemOne" src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Picture slot="itemTwo" src={dogsTrue} alt="True photo of two dogs running side-by-side in shallow water" />
-</Comparison>
+<Wide>
+  <Figure>
+    <Picture slot="figure" src={rdCurves} alt="Rate-distortion curves of HR-NVC, HR-NVC++, and competing codecs on 1080P and 4K benchmarks" />
+  </Figure>
+</Wide>
 
-### Tab panels
+### BD-rate on 1080P benchmarks
 
-Tab panels are a great way to display a labeled collection of related visuals without taking up too much space.
+PSNR BD-rate using VTM-13.2 under random access (RA) configuration as the anchor. Negative values indicate bitrate savings.
 
-<Tabs defaultValue="true">
+| Dataset | DCVC-DC | DCVC-FM | DCVC-RT | VTM-13.2 | DCVC-B | BRHVC | HR-NVC | HR-NVC++ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| JCT-VC Class B | 24.46 | 28.62 | 56.38 | 0.00 | 13.74 | 7.02 | 9.80 | **−7.80** |
+| UVG-1080P | 6.06 | 16.98 | 35.58 | 0.00 | 20.03 | 10.86 | 6.84 | **−11.62** |
+| MCL-JCV | 19.95 | 31.44 | 52.97 | 0.00 | 23.02 | 11.81 | 14.99 | **−11.92** |
+| Overall Average | 16.82 | 25.68 | 48.31 | 0.00 | 18.93 | 9.90 | 10.54 | **−10.01** |
+
+### BD-rate on 4K sequences
+
+PSNR BD-rate on JVET Class A1/A2, using VTM-13.2 under RA configuration as the anchor. Negative values indicate bitrate savings.
+
+| Dataset | DCVC-DC | DCVC-FM | DCVC-RT | VTM-13.2 | DCVC-B | BRHVC | HR-NVC | HR-NVC++ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Class A1 | −1.17 | 18.62 | 13.33 | 0.00 | 5.36 | 9.02 | −3.92 | **−24.84** |
+| Class A2 | 24.57 | 59.55 | 115.79 | 0.00 | 37.40 | 25.16 | 17.28 | **−4.20** |
+| Average | 11.70 | 39.09 | 64.56 | 0.00 | 21.38 | 17.09 | 6.68 | **−14.52** |
+
+## Qualitative Results
+
+<Tabs defaultValue="details">
   <TabsList>
-    <TabsTrigger value="true">Ground truth</TabsTrigger>
-    <TabsTrigger value="diffc">DiffC (Flux-dev)</TabsTrigger>
-    <TabsTrigger value="msillm">MS-ILLM</TabsTrigger>
+    <TabsTrigger value="details">Fine structures</TabsTrigger>
+    <TabsTrigger value="temporal">Temporal consistency</TabsTrigger>
+    <TabsTrigger value="motion">Motion reliability</TabsTrigger>
+    <TabsTrigger value="rate">Per-frame rate & PSNR</TabsTrigger>
   </TabsList>
-  <TabsContent value="true">
-    <Picture
-      src={dogsTrue}
-      alt="True photo of two dogs running side-by-side in shallow water"
-    />
+  <TabsContent value="details">
+    <Figure>
+      <Picture slot="figure" src={visualComparison} alt="Visual comparison on Traffic showing the school bus reconstructed by B-CANF, DCVC-B, and HR-NVC" />
+    </Figure>
   </TabsContent>
-  <TabsContent value="diffc">
-    <Picture
-      src={dogsDiffc}
-      alt="Photo of two running dogs, lossily compressed using the DiffC algorithm"
-    />
+  <TabsContent value="temporal">
+    <Figure>
+      <Picture slot="figure" src={temporalConsistency} alt="Consecutive reconstructed frames from HR-NVC and DCVC-B on videoSRC16" />
+    </Figure>
   </TabsContent>
-  <TabsContent value="msillm">
-    <Picture
-      src={dogsMsillm}
-      alt="Photo of two running dogs, lossily compressed using MS-ILLM"
-    />
+  <TabsContent value="motion">
+    <Figure>
+      <Picture slot="figure" src={motionAnchors} alt="Comparison of motion estimation with zero initialization and spatial-anchor guidance" />
+    </Figure>
+  </TabsContent>
+  <TabsContent value="rate">
+    <Figure>
+      <Picture slot="figure" src={frameMetrics} alt="Per-frame bitrate and PSNR comparison between HR-NVC and DCVC-B on Campfire" />
+    </Figure>
   </TabsContent>
 </Tabs>
 
-### Carousel
+## More: HR-NVC++
 
-A carousel is another useful pattern for a collection of visuals that don't necessarily have meaningful labels.
+[**HR-NVC++: Unified Ultra-High-Resolution Neural Video Coding with Confidence-Guided Spatial-Temporal Cues**](https://arxiv.org/abs/2611.15670)
 
-<Carousel>
-  <CarouselSlide>
-    <Picture src={dogsTrue} alt="True photo of two dogs running side-by-side in shallow water" />
-  </CarouselSlide>
-  <CarouselSlide>
-    <Picture src={dogsDiffc} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  </CarouselSlide>
-  <CarouselSlide>
-    <Picture
-      src={dogsMsillm}
-      alt="Photo of two running dogs, lossily compressed using MS-ILLM"
-    />
-  </CarouselSlide>
-</Carousel>
+HR-NVC++ extends HR-NVC with complementary spatial coding and confidence-guided spatial-temporal refinement for ultra-high-resolution video compression. It constructs a richer shared context by combining bi-directional temporal cues with spatial information from the current frame. The shared context supports both fidelity-oriented and perceptual-quality-oriented coding.
 
-## Two columns
+For fidelity-oriented compression, HR-NVC++ achieves average PSNR BD-rate savings of **13.01% on 4K benchmarks** and **10.01% on 1080P benchmarks** over VTM-13.2 under RA configuration. In terms of perceptual quality, HR-NVC++ significantly outperforms existing methods, particularly in texture detail and temporal consistency. [Read the HR-NVC++ paper on arXiv](https://arxiv.org/abs/2611.15670).
 
-Use the two columns component to display two columns of content. In this example, the first column contains a YouTube video embed and the second column contains an interactive 3D model viewer. By default, they display side by side, but if the screen is narrow enough (for example, on mobile), they're arranged vertically.
+## Citations
 
-<TwoColumns>
-  <YouTubeVideo slot="left" videoId="wjZofJX0v4M" />
-  <ModelViewer slot="right" src="/BoxVertexColors.glb" alt="A cube colored with a rainbow gradient" />
-</TwoColumns>
-
-## $\LaTeX$
-
-You can also add $\LaTeX$ formulas, rendered during the build process using [$\KaTeX$](https://katex.org/) so they're quick to load for visitors of your project page. You can write them inline, like this: $a^2 + b^2 = c^2$. Or, you can write them as a block:
-
-$$
-\int_a^b f(x) dx
-$$
-
-## Citation
-
-If you copy your bibliography into `./bibliography.bib`, you can cite papers using their BibTeX keys, and they'll be automatically formatted and included in the bibliography section at the end. For example: [@vaswani2017attention]. Note that these citations are distinct from footnotes[^mynote], which show up in a separate section if you use them.
-
-[^mynote]: On the web, they should really be called "endnotes", since each page constitutes a full document.
-
-## Table
-
-Add simple tables using [GitHub Flavored Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables):
-
-| Model | Accuracy | F1 score | Training time (hours) |
-| :--- | :---: | :---: | :---: |
-| BERT-base | 0.89 | 0.87 | 4.5 |
-| RoBERTa-large | 0.92 | 0.91 | 7.2 |
-| DistilBERT | 0.86 | 0.84 | 2.1 |
-| XLNet | 0.90 | 0.89 | 6.8 |
-
-## BibTeX citation
-
-Displaying the BibTeX entry for your paper in a code block makes it easy to copy and paste.
+### HR-NVC
 
 ```bibtex
-@misc{roman2024academic,
-  author = "{Roman Hauksson}",
-  title = "Academic Project Page Template",
-  year = "2024",
-  howpublished = "\url{https://research-template.roman.technology}",
+@inproceedings{ye2026hrnvc,
+  title={High Resolution Neural Video Coding with Bi-directional Confidence-Guided Reference Information Modeling},
+  author={Ye, Feng and Zhang, Kai and Zhang, Li and Jia, Chuanmin},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={33652--33661},
+  year={2026}
 }
 ```
 
-## Bibliography
+### HR-NVC++
 
-[^ref]
+```bibtex
+@article{ye2026hrnvcpp,
+  title={{HR-NVC++}: Unified Ultra-High-Resolution Neural Video Coding with Confidence-Guided Spatial-Temporal Cues},
+  author={Ye, Feng and Chen, Lijiong and Zhang, Kai and Zhang, Li and Jia, Chuanmin},
+  journal={arXiv preprint arXiv:2611.15670},
+  year={2026}
+}
+```

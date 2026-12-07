@@ -6,7 +6,11 @@
   <div class="flex w-full justify-center **:my-0">
     <slot name="figure" />
   </div>
-  <figcaption class="text-center">
-    <slot name="caption" />
-  </figcaption>
+  {
+    Astro.slots.has("caption") && (
+      <figcaption class="text-center">
+        <slot name="caption" />
+      </figcaption>
+    )
+  }
 </figure>
